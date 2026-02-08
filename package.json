@@ -1,0 +1,45 @@
+{
+  "name": "@haasonsaas/openclaw-safety-harness",
+  "version": "0.1.0",
+  "description": "Safety harness plugin for OpenClaw: policy enforcement for tools (exec/fs/net) with audit logging",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/haasonsaas/openclaw-safety-harness.git"
+  },
+  "bugs": {
+    "url": "https://github.com/haasonsaas/openclaw-safety-harness/issues"
+  },
+  "homepage": "https://github.com/haasonsaas/openclaw-safety-harness#readme",
+  "keywords": [
+    "openclaw",
+    "openclaw-plugin",
+    "agent",
+    "safety",
+    "policy",
+    "security"
+  ],
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ]
+  },
+  "files": [
+    "index.ts",
+    "src/",
+    "skills/",
+    "openclaw.plugin.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "check": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.12.0",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.9"
+  }
+}

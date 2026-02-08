@@ -1,0 +1,133 @@
+{
+  "id": "openclaw-safety-harness",
+  "name": "OpenClaw Safety Harness",
+  "description": "Policy enforcement for OpenClaw tools (exec/fs/net) with audit logging and skill capability contracts",
+  "skills": ["skills"],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "mode": {
+        "type": "string",
+        "enum": ["off", "audit", "enforce"],
+        "default": "audit"
+      },
+      "log": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "enabled": { "type": "boolean", "default": true },
+          "file": { "type": "string" },
+          "maxBytes": { "type": "integer", "minimum": 1024 }
+        }
+      },
+      "tools": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "allow": { "type": "array", "items": { "type": "string" } },
+          "deny": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "exec": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "deShell": { "type": "boolean", "default": true },
+          "requireArgv": { "type": "boolean", "default": false },
+          "denyShell": { "type": "boolean", "default": false },
+          "forceHost": { "type": "string", "enum": ["sandbox", "gateway", "node", "none"], "default": "none" },
+          "forceSecurity": { "type": "string", "enum": ["deny", "allowlist", "full", "none"], "default": "none" },
+          "forceAsk": { "type": "string", "enum": ["off", "on-miss", "always", "none"], "default": "none" },
+          "allowBins": { "type": "array", "items": { "type": "string" } },
+          "denyBins": { "type": "array", "items": { "type": "string" } },
+          "allowPatterns": { "type": "array", "items": { "type": "string" } },
+          "denyPatterns": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "fs": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "workspaceOnly": { "type": "boolean", "default": true },
+          "allowRead": { "type": "array", "items": { "type": "string" } },
+          "allowWrite": { "type": "array", "items": { "type": "string" } },
+          "deny": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "net": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "allowHosts": { "type": "array", "items": { "type": "string" } },
+          "denyHosts": { "type": "array", "items": { "type": "string" } },
+          "denyPrivateIps": { "type": "boolean", "default": true }
+        }
+      },
+      "skills": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "trackActiveSkill": { "type": "boolean", "default": true },
+          "enforceFrontmatter": { "type": "boolean", "default": true }
+        }
+      }
+    }
+  },
+  "uiHints": {
+    "mode": {
+      "label": "Mode",
+      "help": "off=disabled, audit=log only, enforce=block violations"
+    },
+    "log.enabled": { "label": "Audit Log Enabled" },
+    "log.file": {
+      "label": "Audit Log File",
+      "placeholder": "~/.openclaw/state/safety-harness/audit.jsonl"
+    },
+    "log.maxBytes": { "label": "Audit Log Max Bytes", "advanced": true },
+    "tools.allow": {
+      "label": "Allowed Tools",
+      "help": "Optional allowlist (tool names, supports glob wildcards like web_*)"
+    },
+    "tools.deny": { "label": "Denied Tools" },
+    "exec.deShell": {
+      "label": "Exec De-shell",
+      "help": "Convert simple command strings into argv (shell-free) when safe"
+    },
+    "exec.requireArgv": {
+      "label": "Exec Require argv",
+      "help": "Block exec calls that use command strings (require argv) in enforce mode"
+    },
+    "exec.denyShell": {
+      "label": "Exec Deny Shell",
+      "help": "Block shell metacharacters (pipes/redirection/subshell) in enforce mode"
+    },
+    "exec.forceHost": { "label": "Exec Force Host", "advanced": true },
+    "exec.forceSecurity": { "label": "Exec Force Security", "advanced": true },
+    "exec.forceAsk": { "label": "Exec Force Ask", "advanced": true },
+    "exec.allowBins": { "label": "Exec Allowed Bins", "advanced": true },
+    "exec.denyBins": { "label": "Exec Denied Bins" },
+    "exec.allowPatterns": { "label": "Exec Allowed Patterns", "advanced": true },
+    "exec.denyPatterns": { "label": "Exec Denied Patterns", "advanced": true },
+    "fs.workspaceOnly": { "label": "Workspace-only FS" },
+    "fs.allowRead": { "label": "FS Allowed Read Paths", "advanced": true },
+    "fs.allowWrite": { "label": "FS Allowed Write Paths", "advanced": true },
+    "fs.deny": { "label": "FS Denied Paths" },
+    "net.allowHosts": { "label": "Net Allowed Hosts", "advanced": true },
+    "net.denyHosts": { "label": "Net Denied Hosts" },
+    "net.denyPrivateIps": {
+      "label": "Deny Private IPs",
+      "help": "Blocks SSRF-style access to private IP ranges (best-effort)",
+      "advanced": true
+    },
+    "skills.trackActiveSkill": {
+      "label": "Track Active Skill",
+      "help": "Infer active skill by observing reads of SKILL.md and apply per-skill capability contracts"
+    },
+    "skills.enforceFrontmatter": {
+      "label": "Enforce Skill Frontmatter",
+      "help": "When a skill defines allowed-tools/allowed-exec-bins/allowed-fs-read/allowed-fs-write/allowed-net-hosts, enforce them"
+    }
+  }
+}
+
