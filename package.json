@@ -1,17 +1,17 @@
 {
-  "name": "@haasonsaas/openclaw-safety-harness",
+  "name": "@evalops/openclaw-safety-harness",
   "version": "0.1.0",
   "description": "Safety harness plugin for OpenClaw: policy enforcement for tools (exec/fs/net) with audit logging",
   "license": "MIT",
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/haasonsaas/openclaw-safety-harness.git"
+    "url": "git+https://github.com/evalops/openclaw-safety-harness.git"
   },
   "bugs": {
-    "url": "https://github.com/haasonsaas/openclaw-safety-harness/issues"
+    "url": "https://github.com/evalops/openclaw-safety-harness/issues"
   },
-  "homepage": "https://github.com/haasonsaas/openclaw-safety-harness#readme",
+  "homepage": "https://github.com/evalops/openclaw-safety-harness#readme",
   "keywords": [
     "openclaw",
     "openclaw-plugin",
