@@ -9,7 +9,7 @@ This is meant to be adoptable without forking OpenClaw or merging changes upstre
 Once published:
 
 ```bash
-openclaw plugins install @haasonsaas/openclaw-safety-harness
+openclaw plugins install @evalops/openclaw-safety-harness
 openclaw gateway restart
 ```
 
